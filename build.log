@@ -1,0 +1,57 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+Cannot remap modifiers because it does not exist in any of the targets [] or their parents.
+
+> Task :compileJava
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:20: warning: Unsafe is internal proprietary API and may be removed in a future release
+import sun.misc.Unsafe;
+               ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:64: warning: Unsafe is internal proprietary API and may be removed in a future release
+   private static volatile Unsafe unmapUnsafe;
+                           ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:252: warning: Unsafe is internal proprietary API and may be removed in a future release
+            Unsafe unsafe = unmapUnsafe;
+            ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:259: warning: Unsafe is internal proprietary API and may be removed in a future release
+                     Field theUnsafeField = Unsafe.class.getDeclaredField("theUnsafe");
+                                            ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:261: warning: Unsafe is internal proprietary API and may be removed in a future release
+                     unsafe = (Unsafe)theUnsafeField.get(null);
+                               ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/storage/LodRegionFile.java:266: warning: Unsafe is internal proprietary API and may be removed in a future release
+                     invokeCleaner = Unsafe.class.getDeclaredMethod("invokeCleaner", ByteBuffer.class);
+                                     ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/render/TreeDensityEstimator.java:210: warning: [removal] BIOME_INFO_NOISE in Biome has been deprecated and marked for removal
+               double noise = Biome.BIOME_INFO_NOISE.getValue(blockX / factor, blockZ / factor, false);
+                                   ^
+/home/runner/work/Ecstatic-/Ecstatic-/src/main/java/com/angryalchemist/ecstatic/render/TreeDensityEstimator.java:228: warning: [removal] BIOME_INFO_NOISE in Biome has been deprecated and marked for removal
+               double noise = Biome.BIOME_INFO_NOISE.getValue(blockX / 200.0, blockZ / 200.0, false);
+                                   ^
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+8 warnings
+
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :remapJar
+> Task :remapSourcesJar SKIPPED
+> Task :assemble
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798583255324.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Ecstatic-/Ecstatic-/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 18s
+5 actionable tasks: 5 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.4/userguide/configuration_cache_enabling.html
