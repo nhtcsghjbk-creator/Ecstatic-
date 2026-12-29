@@ -10,8 +10,8 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.random.SimpleWeightedRandomList;
-import net.minecraft.util.random.WeightedEntry.Wrapper;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.BiasedToBottomInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -172,13 +172,13 @@ public final class TreeDensityEstimator {
       } else {
          if (provider instanceof WeightedListInt && WEIGHTED_LIST_DISTRIBUTION_FIELD != null) {
             try {
-               SimpleWeightedRandomList<IntProvider> distribution = (SimpleWeightedRandomList<IntProvider>)WEIGHTED_LIST_DISTRIBUTION_FIELD.get(provider);
+               WeightedList<IntProvider> distribution = (WeightedList<IntProvider>)WEIGHTED_LIST_DISTRIBUTION_FIELD.get(provider);
                float weightedSum = 0.0F;
                int totalWeight = 0;
 
-               for (Wrapper<IntProvider> wrapper : distribution.unwrap()) {
-                  int weight = wrapper.weight().asInt();
-                  weightedSum += expectedIntProvider((IntProvider)wrapper.data()) * weight;
+               for (Weighted<IntProvider> wrapper : distribution.unwrap()) {
+                  int weight = wrapper.weight();
+                  weightedSum += expectedIntProvider(wrapper.value()) * weight;
                   totalWeight += weight;
                }
 

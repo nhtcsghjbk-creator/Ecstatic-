@@ -194,7 +194,7 @@ public final class SurfaceSampler {
    }
 
    private static int averagedGrassColor(Biome biome, int blockX, int blockZ) {
-      if (biome.getSpecialEffects().getGrassColorModifier() == GrassColorModifier.NONE) {
+      if (biome.getSpecialEffects().grassColorModifier() == GrassColorModifier.NONE) {
          return constantGrassColorCache.computeIfAbsent(biome, b -> b.getGrassColor(0.0, 0.0));
       } else {
          int rSum = 0;

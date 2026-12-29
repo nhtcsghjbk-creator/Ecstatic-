@@ -536,7 +536,6 @@ public final class SavedChunkAccess implements AutoCloseable {
             || state.is(BlockTags.FLOWERS)
             || state.is(BlockTags.SAPLINGS)
             || state.is(BlockTags.CROPS)
-            || state.is(BlockTags.TALL_FLOWERS)
             || state.is(BlockTags.SMALL_FLOWERS)
             || state.is(BlockTags.REPLACEABLE_BY_TREES)
             || state.is(Blocks.SHORT_GRASS)
