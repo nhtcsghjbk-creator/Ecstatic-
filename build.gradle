@@ -23,3 +23,34 @@ tasks.withType(JavaCompile).configureEach {
 base {
     archivesName = "ecstatic-${project.minecraft_version}"
 }
+
+// Temporary: prints game method signatures into the build log to guide the renderer port.
+tasks.register('dumpApi') {
+    def cp = sourceSets.main.compileClasspath
+    doLast {
+        def p = 'com.mojang.blaze3d.'
+        def r = 'net.minecraft.client.renderer.'
+        def names = [
+            "${p}pipeline.RenderPipeline", "${p}pipeline.RenderPipeline\$Builder", "${p}pipeline.RenderPipeline\$Snippet",
+            "${p}pipeline.RenderTarget", "${p}pipeline.BlendFunction", "${p}platform.DepthTestFunction",
+            "${p}systems.RenderSystem", "${p}systems.GpuDevice", "${p}systems.CommandEncoder", "${p}systems.RenderPass",
+            "${p}buffers.GpuBuffer", "${p}buffers.GpuBufferSlice", "${p}buffers.Std140Builder", "${p}shaders.UniformType",
+            "${p}textures.GpuTextureView", "${p}textures.GpuSampler", "${p}vertex.MeshData", "${p}vertex.BufferBuilder",
+            "${p}vertex.ByteBufferBuilder", "${p}vertex.Tesselator", "${p}vertex.DefaultVertexFormat",
+            "${p}vertex.VertexFormat", "${p}vertex.VertexFormat\$Mode", "${p}vertex.VertexFormatElement",
+            "${r}RenderPipelines", "${r}rendertype.RenderType", "${r}rendertype.RenderSetup", "${r}DynamicUniforms",
+            "${r}fog.FogRenderer", "${r}texture.AbstractTexture", "${r}texture.TextureManager", "${r}GameRenderer",
+            "${r}LevelRenderer", 'net.minecraft.client.Camera',
+            'net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents',
+            'net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext',
+            'net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper',
+            'net.minecraft.client.KeyMapping'
+        ].collect { it.toString() }
+        def javap = new File(System.getProperty('java.home'), 'bin/javap').path
+        def proc = new ProcessBuilder([javap, '-classpath', cp.asPath] + names).redirectErrorStream(true).start()
+        println '=== API DUMP ==='
+        println proc.inputStream.text
+        proc.waitFor()
+    }
+}
+tasks.named('compileJava') { finalizedBy 'dumpApi' }
