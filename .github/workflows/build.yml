@@ -1,6 +1,9 @@
 name: build
 on: [push, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -13,7 +16,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.4'
-      - run: gradle build --stacktrace
+      - name: Build
+        run: |
+          set -o pipefail
+          gradle build --stacktrace 2>&1 | tee build.log
+      - name: Save build log
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan build-log
+          git rm -rfq --cached .
+          git add -f build.log
+          git commit -qm "Latest build log"
+          git push -f origin build-log
       - uses: actions/upload-artifact@v7
         with:
           name: ecstatic-jar
