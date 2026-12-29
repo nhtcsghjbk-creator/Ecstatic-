@@ -17,6 +17,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
+    options.compilerArgs += ['-Xmaxerrs', '1000']
 }
 
 base {
