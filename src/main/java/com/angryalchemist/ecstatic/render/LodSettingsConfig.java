@@ -332,8 +332,8 @@ public final class LodSettingsConfig {
       int tintRedSand = 16777215;
       int tintTerracotta = 16777215;
       int lod1SubStepBlocks = 2;
-      float lodRenderDistanceScale = 0.9F;
-      int workerThreadCount = Math.max(1, Math.round(Runtime.getRuntime().availableProcessors() * 0.7F));
+      float lodRenderDistanceScale = 0.5F;
+      int workerThreadCount = 2;
       float fogFalloffScale = 0.95F;
       float fogIntensity = 1.0F;
    }

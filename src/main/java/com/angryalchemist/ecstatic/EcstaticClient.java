@@ -1,14 +1,16 @@
 package com.angryalchemist.ecstatic;
 
+import com.angryalchemist.ecstatic.render.SimpleLodRenderer;
 import net.fabricmc.api.ClientModInitializer;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 
 public final class EcstaticClient implements ClientModInitializer {
-    private static final Logger LOG = LoggerFactory.getLogger("ecstatic");
-
     @Override
     public void onInitializeClient() {
-        LOG.info("Ecstatic Fabric port loaded (starter build, no LOD rendering yet)");
+        Ecstatic.init();
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> Ecstatic.onServerStarted(server.overworld()));
+        ServerLifecycleEvents.SERVER_STOPPING.register(Ecstatic::onServerStopping);
+        WorldRenderEvents.START_MAIN.register(context -> SimpleLodRenderer.render());
     }
 }
